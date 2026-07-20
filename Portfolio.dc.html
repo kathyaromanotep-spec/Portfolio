@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#f4f6f9;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  ::selection{background:#182b49;color:#f4f6f9;}
+  @keyframes reveal{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes blink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+  @keyframes drift{0%{transform:translate(0,0);}100%{transform:translate(14px,-10px);}}
+  a{color:inherit;}
+</style>
+</helmet>
+
+<div style="position:relative;min-height:100vh;background:#f4f6f9;color:#182b49;font-family:'IBM Plex Sans',system-ui,sans-serif;overflow-x:hidden;">
+
+  <!-- blueprint grid -->
+  
+  <!-- corner registration marks -->
+  <div style="position:fixed;top:18px;left:18px;width:14px;height:14px;border-left:1.5px solid #182b49;border-top:1.5px solid #182b49;z-index:30;pointer-events:none;"></div>
+  <div style="position:fixed;top:18px;right:18px;width:14px;height:14px;border-right:1.5px solid #182b49;border-top:1.5px solid #182b49;z-index:30;pointer-events:none;"></div>
+  <div style="position:fixed;bottom:18px;left:18px;width:14px;height:14px;border-left:1.5px solid #182b49;border-bottom:1.5px solid #182b49;z-index:30;pointer-events:none;"></div>
+  <div style="position:fixed;bottom:18px;right:18px;width:14px;height:14px;border-right:1.5px solid #182b49;border-bottom:1.5px solid #182b49;z-index:30;pointer-events:none;"></div>
+
+  <!-- NAV -->
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:25;display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 34px;background:rgba(244,246,249,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(24,43,73,.14);border-top:3px solid;border-image:{{ moodGrad }} 1;">
+    <div onClick="{{ goTop }}" style="display:flex;align-items:baseline;gap:10px;cursor:pointer;">
+      <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:21px;letter-spacing:.02em;text-transform:uppercase;">KATHYA&nbsp;ROMANO</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#788299;">JACOBS SCHOOL · EE</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:26px;">
+      <sc-for list="{{ nav }}" as="item" hint-placeholder-count="6">
+        <a onClick="{{ item.onClick }}" style="{{ item.style }}">{{ item.label }}</a>
+      </sc-for>
+      <a href="resume_kathya.pdf" download="" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid #182b49;padding:8px 13px;background:#182b49;color:#f4f6f9;cursor:pointer;">Résumé ↓</a>
+    </div>
+  </nav>
+
+  <div style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 34px;">
+
+    <!-- HERO -->
+    <section id="hero" style="position:relative;width:100vw;margin-left:calc(-50vw + 50%);overflow:hidden;background:{{ heroBg }};color:#fff;padding:{{ heroPad }};">
+
+      <!-- spray-dot brand motifs -->
+      <div aria-hidden="true" style="position:absolute;top:-70px;left:-50px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,{{ dot1 }} 0 37%,transparent 38%),radial-gradient({{ dot1 }} 21%,transparent 22%);background-size:100% 100%,12px 12px;-webkit-mask-image:radial-gradient(circle,#000 0 40%,rgba(0,0,0,.9) 50%,transparent 75%);mask-image:radial-gradient(circle,#000 0 40%,rgba(0,0,0,.9) 50%,transparent 75%);opacity:.85;pointer-events:none;z-index:1;animation:{{ dotAnim }};"></div>
+      <div aria-hidden="true" style="position:absolute;top:-90px;right:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,{{ dot2 }} 0 37%,transparent 38%),radial-gradient({{ dot2 }} 21%,transparent 22%);background-size:100% 100%,12px 12px;-webkit-mask-image:radial-gradient(circle,#000 0 40%,rgba(0,0,0,.9) 50%,transparent 75%);mask-image:radial-gradient(circle,#000 0 40%,rgba(0,0,0,.9) 50%,transparent 75%);opacity:.8;pointer-events:none;z-index:1;animation:{{ dotAnim2 }};"></div>
+      <div aria-hidden="true" style="position:absolute;bottom:-120px;left:9%;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,{{ dot3 }} 0 37%,transparent 38%),radial-gradient({{ dot3 }} 21%,transparent 22%);background-size:100% 100%,11px 11px;-webkit-mask-image:radial-gradient(circle,#000 0 40%,rgba(0,0,0,.9) 50%,transparent 75%);mask-image:radial-gradient(circle,#000 0 40%,rgba(0,0,0,.9) 50%,transparent 75%);opacity:.85;pointer-events:none;z-index:1;animation:{{ dotAnim3 }};"></div>
+
+      <div style="position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 34px;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:30px;">
+          <span style="display:inline-flex;background:#fff;border-radius:8px;padding:7px 11px;"><img src="images/jacobs-logo.png" alt="UC San Diego Jacobs School of Engineering" style="height:30px;width:auto;display:block;"></span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.72);text-transform:uppercase;">Electrical Engineering</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:54px;align-items:center;">
+          <div>
+            <h1 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:clamp(58px,8.8vw,124px);line-height:.88;font-weight:800;letter-spacing:.005em;text-transform:uppercase;">Kathya<br>Romano</h1>
+            <p style="margin:26px 0 0;font-size:clamp(18px,2vw,23px);line-height:1.45;max-width:32ch;color:rgba(255,255,255,.88);font-weight:400;">Electrical engineering student building <span style="color: rgb(255, 205, 0); font-weight: 600;">embedded systems, controls, and autonomous vehicles.</span></p>
+            <div style="display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;">
+              <a onClick="{{ goWork }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:14px 22px;background:#fff;color:#1a1346;cursor:pointer;text-decoration:none;font-weight:600;">View Work →</a>
+              <a onClick="{{ goContact }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:14px 22px;border:1px solid rgba(255,255,255,.5);color:#fff;cursor:pointer;text-decoration:none;">Contact</a>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 13px;color:rgba(255,255,255,.9);">Seeking 2026 / 27</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 13px;color:rgba(255,255,255,.9);">UC San Diego</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 13px;color:rgba(255,255,255,.9);">B.S. EE · Spring 2027</span>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 13px;color:rgba(255,255,255,.9);">Robotics / ML</span>
+            </div>
+          </div>
+          <!-- hero photo -->
+          <div style="position:relative;border-radius:16px;overflow:hidden;box-shadow:0 26px 64px -26px rgba(0,0,0,.6);">
+            <img src="images/hero-ucsd.jpeg" alt="UC San Diego campus at dusk with the university's vibrant brand treatment" style="display:block;width:100%;height:440px;object-fit:cover;object-position:center;">
+            <div style="position:absolute;inset:0;border:1px solid rgba(255,255,255,.28);border-radius:16px;pointer-events:none;"></div>
+          </div>
+        </div>
+        <!-- cursor readout -->
+        <div style="margin-top:54px;display:flex;align-items:center;gap:18px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.7);text-transform:uppercase;border-top:1px solid rgba(255,255,255,.22);padding-top:14px;">
+          <span>CURSOR</span>
+          <span>X:<span ref="{{ xref }}">0000</span></span>
+          <span>Y:<span ref="{{ yref }}">0000</span></span>
+          <span style="margin-left:auto;display:flex;align-items:center;gap:7px;">ACTIVE<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#FFCD00;animation:{{ blinkAnim }};"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" style="padding:{{ sectionPad }} 0;">
+      <div style="display:flex;align-items:baseline;gap:18px;border-bottom:3px solid;border-image:{{ moodGrad }} 1;padding-bottom:14px;margin-bottom:40px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:{{ badgeColor }};font-weight:600;">§01</span>
+        <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Selected Work</h2>
+        <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#788299;">12 ENTRIES · CLICK TO EXPAND</span>
+      </div>
+
+      <!-- P13 ECE 180 Filtering & Prediction (in progress) -->
+      <div onClick="{{ t13 }}" style="border:1px solid rgba(24,43,73,.16);border-left:4px solid #23D5E0;background:rgba(255,255,255,.6);margin-bottom:16px;cursor:pointer;transition:all .2s;" style-hover="border-color:#23D5E0;background:rgba(255,255,255,.92);box-shadow:0 12px 32px -18px rgba(35,213,224,.55);">
+        <div style="display:flex;gap:24px;padding:22px 24px;align-items:center;">
+          <div style="flex:none;width:150px;height:96px;border:1px solid rgba(24,43,73,.16);background:linear-gradient(135deg,#182b49,#23445E);display:flex;align-items:center;justify-content:center;"><span style="font-family:'Big Shoulders Display',sans-serif;font-size:22px;font-weight:800;color:#23D5E0;">ECE 180</span></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#788299;margin-bottom:7px;display:flex;align-items:center;gap:10px;">AI AT THE EDGE <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;color:#C6007E;background:rgba(198,0,126,.1);border:1px solid rgba(198,0,126,.3);border-radius:20px;padding:3px 9px;white-space:nowrap;">IN PROGRESS</span></div>
+            <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:27px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">AI Plant Patrol</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;color:#45526b;line-height:1.5;max-width:62ch;">A mobile vision + sensor-fusion plant-care system: a wireless robot car carries a camera between plants, an on-device ResNet18/ONNX classifier reads leaf health, and an irrigation station fuses that with soil-moisture data to decide when to water.</p>
+          </div>
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#788299;align-self:flex-start;"><sc-if value="{{ o13 }}" hint-placeholder-val="{{ false }}">−</sc-if><sc-if value="{{ c13 }}" hint-placeholder-val="{{ true }}">+</sc-if></span>
+        </div>
+        <sc-if value="{{ o13 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 24px 26px;animation:reveal .28s ease;">
+            <div style="border-top:1px dashed rgba(24,43,73,.22);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">MY ROLE — MOBILITY LEAD</div>
+                <p style="margin:0 0 14px;font-size:14px;line-height:1.65;color:#45526b;">Built and verified the free-driving wireless robot car that carries the camera between plants: joystick control via an Arduino Nano + HC-12 radio, plus a computer-vision hand-gesture control mode (OpenCV + MediaPipe) that overrides to joystick when it's moved. Added a sync-byte drive protocol and a 300ms radio-loss failsafe.</p>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">SYSTEM</div>
+                <p style="margin:0;font-size:14px;line-height:1.65;color:#45526b;">Two Arduino UNO Q boards + one Nano. UNO Q #1 rides the car, driving motors on its MCU side while running a plant-health classifier on its Linux side; UNO Q #2 reads soil moisture and drives the irrigation pump, fusing both signals to decide when to water.</p>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STACK</div>
+                <p style="margin:0 0 14px;font-size:14px;line-height:1.65;color:#45526b;">Arduino UNO Q (STM32U585 + Qualcomm QRB2210), Arduino Nano, OpenCV, MediaPipe, PyTorch → ONNX (cv2.dnn), L298N motor driver, HC-12 radio, soil-moisture sensor + relay pump.</p>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STATUS</div>
+                <p style="margin:0;font-size:14px;line-height:1.65;color:#45526b;">Robot car and gesture control fully built and verified; classifier trained. Remaining: on-device ONNX deployment, board-to-board integration, and irrigation decision logic — targeting a full live demo by end of term.</p>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- P12 Hazard Recon Capstone -->
+      <div onClick="{{ t12 }}" style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);margin-bottom:16px;cursor:pointer;transition:all .2s;" style-hover="border-color:#E0218A;background:rgba(255,255,255,.92);box-shadow:0 12px 32px -18px rgba(196,0,126,.55);">
+        <div style="display:flex;gap:24px;padding:22px 24px;align-items:center;">
+          <div style="flex:none;width:150px;height:96px;border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#182b49;"><img src="images/hazard-recon-car.png" alt="Team 5 hazard-recon robocar on the track beside red, green, and blue hazard markers" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#788299;margin-bottom:7px;">TEAM LEAD (EE)</div>
+            <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:27px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Hazardous Location Reconnaissance</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;color:#45526b;line-height:1.5;max-width:62ch;">Capstone robocar that scouts a route, uses a YOLO vision model on the OAK-D camera to spot fire / toxic-spill / false hazards, and drops a color-coded marker at each one via servo-actuated payload bays — a 4-person, cross-disciplinary build.</p>
+          </div>
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#788299;align-self:flex-start;"><sc-if value="{{ o12 }}" hint-placeholder-val="{{ false }}">−</sc-if><sc-if value="{{ c12 }}" hint-placeholder-val="{{ true }}">+</sc-if></span>
+        </div>
+        <sc-if value="{{ o12 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 24px 26px;animation:reveal .28s ease;">
+            <div style="border-top:1px dashed rgba(24,43,73,.22);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">OVERVIEW</div>
+                <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:#45526b;">
+                  <li>Trained a YOLO model to detect hazard markers (fire, toxic spill, false alarm) from the OAK-D feed.</li>
+                  <li>Built a ROS2 package (hazard_recon_pkg) with detection, servo-payload, and GPS-logging nodes.</li>
+                  <li>Drove the car along a route, dropping the correct green/red marker on each real hazard via servo.</li>
+                  <li>Owned the electrical side: Raspberry Pi 5, VESC, dual payload servos, GPS, and camera integration.</li>
+                  <li>Designed and 3D-printed the chassis, camera mount, payload bay, and markers in CAD.</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STACK</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">ROS2</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">YOLO</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">OAK-D</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Raspberry Pi 5</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Servos</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">GPS</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">CAD / 3D Print</span>
+                </div>
+                <a href="https://github.com/UCSD-ECEMAE-148/148-spring-2026-final-project-team-5" target="_blank" rel="noopener" onClick="{{ stop }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#182b49;text-decoration:none;border-bottom:1px solid rgba(24,43,73,.3);padding-bottom:2px;margin-top:18px;">↗ GITHUB REPO</a>
+              </div>
+            </div>
+            <div style="margin-top:24px;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">THE CAR ON THE TRACK</div>
+              <div style="border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#182b49;max-width:620px;"><img src="images/hazard-recon-full.png" alt="Hazard-recon robocar with OAK-D camera, Raspberry Pi, payload bay, and the red/green/blue/yellow hazard markers laid out on the track" style="width:100%;height:auto;display:block;"></div>
+            </div>
+              </div>
+            </sc-if></div>
+
+      <!-- P9 Deep-Learning Robocar -->
+      <div onClick="{{ t9 }}" style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);margin-bottom:16px;cursor:pointer;transition:all .2s;" style-hover="border-color:#E0218A;background:rgba(255,255,255,.92);box-shadow:0 12px 32px -18px rgba(196,0,126,.55);">
+        <div style="display:flex;gap:24px;padding:22px 24px;align-items:center;">
+          <div style="flex:none;width:150px;height:96px;border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#182b49;"><img src="images/robocar.png" alt="1/10-scale autonomous car with Raspberry Pi, GPS board, and camera mount" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#788299;margin-bottom:7px;">DEEP LEARNING</div>
+            <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:27px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Deep-Learning Lane-Following Robocar</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;color:#45526b;line-height:1.5;max-width:62ch;">Built a 1/10-scale self-driving car end to end — wired the full power and compute stack, then trained a neural network to drive itself around a track from camera images alone using behavioral cloning.</p>
+          </div>
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#788299;align-self:flex-start;"><sc-if value="{{ o9 }}" hint-placeholder-val="{{ false }}">−</sc-if><sc-if value="{{ c9 }}" hint-placeholder-val="{{ true }}">+</sc-if></span>
+        </div>
+        <sc-if value="{{ o9 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 24px 26px;animation:reveal .28s ease;">
+            <div style="border-top:1px dashed rgba(24,43,73,.22);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">OVERVIEW</div>
+                <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:#45526b;">
+                  <li>Assembled the car's power and compute stack: battery, anti-spark switch, VESC, DC-DC converter, Raspberry Pi, and Oak-D Lite camera.</li>
+                  <li>Set up DonkeyCar on the Pi — DepthAI camera drivers, VESC motor control, and an F710 controller.</li>
+                  <li>Hand-drove 20+ laps to collect image/steering data, then trained a CNN autopilot in TensorFlow.</li>
+                  <li>Patched driver bugs (VESC firmware parsing, tub image naming, camera queues) to get a reliable pipeline.</li>
+                  <li>Ran the model autonomously, iterating on data and steering scale to smooth out corners.</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STACK</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Raspberry Pi</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">DonkeyCar</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">TensorFlow / CNN</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Oak-D Lite</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">VESC</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Python / Linux</span>
+                </div>
+                <a href="https://youtube.com/shorts/R_XHKLFDmkg?si=LW-lk8Oslf7xS1al" target="_blank" rel="noopener" onClick="{{ stop }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#182b49;text-decoration:none;border-bottom:1px solid rgba(24,43,73,.3);padding-bottom:2px;margin-top:18px;">↗ WATCH THE RUN</a>
+                <div style="margin-top:18px;width:170px;max-width:100%;border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#182b49;"><img src="images/robocar-full.png" alt="The assembled autonomous car" style="width:100%;height:auto;display:block;"></div>
+              </div>
+            </div>
+            <div style="margin-top:24px;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">WIRING SCHEMATIC</div>
+              <div style="border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#fff;"><img src="images/robocar-schematic.png" alt="Full wiring schematic of the autonomous car: battery, anti-spark switch, VESC, DC-DC converter, Raspberry Pi, Oak-D Lite, GPS, LiDAR, and motor" style="width:100%;height:auto;display:block;"></div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- P11 ROS2 Robocar -->
+      <div onClick="{{ t11 }}" style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);margin-bottom:16px;cursor:pointer;transition:all .2s;" style-hover="border-color:#E0218A;background:rgba(255,255,255,.92);box-shadow:0 12px 32px -18px rgba(196,0,126,.55);">
+        <div style="display:flex;gap:24px;padding:22px 24px;align-items:center;">
+          <div style="flex:none;width:150px;height:96px;border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#182b49;"><img src="images/ros2-lane-calibration.png" alt="ROS2 lane-detection calibration view with HSV-masked yellow markers, centroid dot, and tuning sliders" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#788299;margin-bottom:7px;">ROS2 &amp; COMPUTER VISION</div>
+            <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:27px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">ROS2 Lane-Following Robocar</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;color:#45526b;line-height:1.5;max-width:62ch;">Ran an autonomous lane-following car on a ROS2 + Docker stack. Calibrated an HSV vision pipeline to isolate the track's yellow markers, converted them to a steering-error signal, and tuned a PID controller to drive the loop smoothly.</p>
+          </div>
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#788299;align-self:flex-start;"><sc-if value="{{ o11 }}" hint-placeholder-val="{{ false }}">−</sc-if><sc-if value="{{ c11 }}" hint-placeholder-val="{{ true }}">+</sc-if></span>
+        </div>
+        <sc-if value="{{ o11 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 24px 26px;animation:reveal .28s ease;">
+            <div style="border-top:1px dashed rgba(24,43,73,.22);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">OVERVIEW</div>
+                <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:#45526b;">
+                  <li>Stood up the UCSD Robocar stack in Docker on a Raspberry Pi 5 with ROS2 and X11-forwarded GUIs.</li>
+                  <li>Tuned an HSV color filter on the track to isolate yellow lane markers from road and shadow.</li>
+                  <li>Configured contour filtering, a centroid error signal, and a steering dead-band.</li>
+                  <li>Calibrated steering/throttle limits and tuned PID gains live to kill oscillation and corner-cutting.</li>
+                  <li>Used ROS_DOMAIN_ID isolation and wrote a custom ROS2 subscriber node on the /error topic.</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STACK</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">ROS2 Foxy</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Docker</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">OpenCV / HSV</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">PID Control</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">OAK-D</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">VESC</span>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:24px;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">LANE-DETECTION CALIBRATION</div>
+              <div style="border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#182b49;"><img src="images/ros2-lane-calibration.png" alt="ROS2 lane calibration GUI: HSV-detected yellow markers in green, blue lane centroid, camera centerline, and the parameter sliders below" style="width:100%;height:auto;display:block;"></div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- P8 GPS RTK Path Following -->
+      <div onClick="{{ t8 }}" style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);margin-bottom:16px;cursor:pointer;transition:all .2s;" style-hover="border-color:#E0218A;background:rgba(255,255,255,.92);box-shadow:0 12px 32px -18px rgba(196,0,126,.55);">
+        <div style="display:flex;gap:24px;padding:22px 24px;align-items:center;">
+          <div style="flex:none;width:150px;height:96px;border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#182b49;"><img src="images/gps-warren-loop.png" alt="Aerial map of Warren Mall at UCSD with the GPS driving loops circled" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#788299;margin-bottom:7px;">GPS &amp; CONTROLS</div>
+            <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:27px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">GPS Path-Following Robocar</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;color:#45526b;line-height:1.5;max-width:62ch;">Drove a 1/10-scale car autonomously around an outdoor loop using centimeter-accurate RTK GPS. Set up the PointOneNav receiver with a live RTK correction stream, recorded a path by driving it once, then had the car replay the route with a PID steering controller.</p>
+          </div>
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#788299;align-self:flex-start;"><sc-if value="{{ o8 }}" hint-placeholder-val="{{ false }}">−</sc-if><sc-if value="{{ c8 }}" hint-placeholder-val="{{ true }}">+</sc-if></span>
+        </div>
+        <sc-if value="{{ o8 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 24px 26px;animation:reveal .28s ease;">
+            <div style="border-top:1px dashed rgba(24,43,73,.22);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">OVERVIEW</div>
+                <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:#45526b;">
+                  <li>Set up a PointOneNav GPS and WiFi-streamed RTK corrections to reach ~1–3 cm accuracy (vs. 2–5 m raw).</li>
+                  <li>Configured the Raspberry Pi serial stack and DonkeyCar follow-path template with VESC motor control.</li>
+                  <li>Recorded GPS waypoints by hand-driving the loop, then ran autonomous playback toward each waypoint.</li>
+                  <li>Tuned the PID controller (P then D) to kill oscillation and corner-cutting on straights and turns.</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STACK</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Raspberry Pi</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">RTK GPS</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">DonkeyCar</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">VESC</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">PID Control</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Linux / Serial</span>
+                </div>
+                <a href="https://www.youtube.com/watch?v=_k2WcfW79I0" target="_blank" rel="noopener" onClick="{{ stop }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#182b49;text-decoration:none;border-bottom:1px solid rgba(24,43,73,.3);padding-bottom:2px;margin-top:18px;">↗ WATCH THE RUN</a>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- P5 Viterbi Verification -->
+      <div onClick="{{ t5 }}" style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);margin-bottom:16px;cursor:pointer;transition:all .2s;" style-hover="border-color:#E0218A;background:rgba(255,255,255,.92);box-shadow:0 12px 32px -18px rgba(196,0,126,.55);">
+        <div style="display:flex;gap:24px;padding:22px 24px;align-items:center;">
+          <div style="flex:none;width:150px;height:96px;border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#fff;"><img src="images/viterbi-transcript.png" alt="Verification transcript showing corrupted-bit counts and good/bad decode tallies" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#788299;margin-bottom:7px;">DIGITAL DESIGN &amp; VERIFICATION</div>
+            <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:27px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Functional Verification of a Viterbi Decoder</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;color:#45526b;line-height:1.5;max-width:62ch;">Built a SystemVerilog verification environment for a Viterbi decoder — driving stimulus, checking decoded outputs against a reference model, and closing functional coverage.</p>
+          </div>
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#788299;align-self:flex-start;"><sc-if value="{{ o5 }}" hint-placeholder-val="{{ false }}">−</sc-if><sc-if value="{{ c5 }}" hint-placeholder-val="{{ true }}">+</sc-if></span>
+        </div>
+        <sc-if value="{{ o5 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 24px 26px;animation:reveal .28s ease;">
+            <div style="border-top:1px dashed rgba(24,43,73,.22);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">OVERVIEW</div>
+                <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:#45526b;">
+                  <li>Developed a SystemVerilog testbench to verify the Viterbi decoder RTL.</li>
+                  <li>Drove directed and randomized stimulus and compared outputs to a golden reference.</li>
+                  <li>Tracked functional coverage to confirm correct decoding across cases.</li>
+                </ul>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;color:#9aa7ba;margin-top:14px;">// edit freely — refine details from your report</div>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STACK</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">SystemVerilog</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Testbench / UVM</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Functional Coverage</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Simulation</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1DMQQMjWux5U1G-w_B8II48qZoZcg8FWz/view?usp=sharing" target="_blank" rel="noopener" onClick="{{ stop }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#182b49;text-decoration:none;border-bottom:1px solid rgba(24,43,73,.3);padding-bottom:2px;margin-top:18px;">↗ VIEW FULL REPORT</a>
+              </div>
+            </div>
+            <div style="margin-top:24px;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">VERIFICATION TRANSCRIPT</div>
+              <div style="border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#fff;max-width:560px;"><img src="images/viterbi-transcript.png" alt="Verification transcript: corrupted-bit injection patterns with good/bad decode tallies per test case" style="width:100%;height:auto;display:block;"></div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- P10 Convolutional Encoder -->
+      <div onClick="{{ t10 }}" style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);margin-bottom:16px;cursor:pointer;transition:all .2s;" style-hover="border-color:#E0218A;background:rgba(255,255,255,.92);box-shadow:0 12px 32px -18px rgba(196,0,126,.55);">
+        <div style="display:flex;gap:24px;padding:22px 24px;align-items:center;">
+          <div style="flex:none;width:150px;height:96px;border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#fff;"><img src="images/conv-encoder-cover.png" alt="ECE 111 Final Project Part 1 cover page: Design and Implementation of a Convolutional Encoder" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#788299;margin-bottom:7px;">DIGITAL DESIGN</div>
+            <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:27px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Convolutional Encoder</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;color:#45526b;line-height:1.5;max-width:62ch;">Designed a convolutional encoder in SystemVerilog that adds redundancy to a bit stream for reliable transmission over a noisy channel — a sequential circuit built from a shift register and XOR logic, the encoding counterpart to the Viterbi decoder.</p>
+          </div>
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#788299;align-self:flex-start;"><sc-if value="{{ o10 }}" hint-placeholder-val="{{ false }}">−</sc-if><sc-if value="{{ c10 }}" hint-placeholder-val="{{ true }}">+</sc-if></span>
+        </div>
+        <sc-if value="{{ o10 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 24px 26px;animation:reveal .28s ease;">
+            <div style="border-top:1px dashed rgba(24,43,73,.22);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">OVERVIEW</div>
+                <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:#45526b;">
+                  <li>Built the encoder RTL in SystemVerilog using a shift register to hold past input bits.</li>
+                  <li>Generated each output bit from current and previous states via XOR-based combinational logic.</li>
+                  <li>Added redundancy so transmission errors can be detected and corrected later during decoding.</li>
+                  <li>Paired with the Viterbi decoder project as the two halves of an error-correcting channel.</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STACK</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">SystemVerilog</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">RTL Design</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Sequential Logic</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Error Correction</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1Q37w5RaHkb0wH09yhIBwXVeJ3UI-np3K/view?usp=sharing" target="_blank" rel="noopener" onClick="{{ stop }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#182b49;text-decoration:none;border-bottom:1px solid rgba(24,43,73,.3);padding-bottom:2px;margin-top:18px;">↗ VIEW FULL REPORT</a>
+              </div>
+            </div>
+            <div style="margin-top:24px;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">SIMULATION WAVEFORM</div>
+              <div style="border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#000;"><img src="images/conv-encoder-waveform.png" alt="EPWave simulation waveform of the encoder/decoder testbench showing path_out signals over time" style="width:100%;height:auto;display:block;"></div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- P7 DonkeyCar Sim -->
+      <div onClick="{{ t7 }}" style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);margin-bottom:16px;cursor:pointer;transition:all .2s;" style-hover="border-color:#E0218A;background:rgba(255,255,255,.92);box-shadow:0 12px 32px -18px rgba(196,0,126,.55);">
+        <div style="display:flex;gap:24px;padding:22px 24px;align-items:center;">
+          <div style="flex:none;width:150px;height:96px;border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#182b49;"><img src="images/donkeycar-sim.png" alt="DonkeyCar simulator showing the yellow UCSD-148-KathyaRomano car on the Warren track" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#788299;margin-bottom:7px;">MACHINE LEARNING</div>
+            <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:27px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Self-Driving Car in Simulation</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;color:#45526b;line-height:1.5;max-width:62ch;">Trained a virtual car to drive itself around a track using the DonkeyCar framework and behavioral cloning. Set up a Linux VM, hand-drove laps to collect data, then trained a neural network on the UCSD GPU cluster to predict steering and throttle from the camera feed.</p>
+          </div>
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#788299;align-self:flex-start;"><sc-if value="{{ o7 }}" hint-placeholder-val="{{ false }}">−</sc-if><sc-if value="{{ c7 }}" hint-placeholder-val="{{ true }}">+</sc-if></span>
+        </div>
+        <sc-if value="{{ o7 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 24px 26px;animation:reveal .28s ease;">
+            <div style="border-top:1px dashed rgba(24,43,73,.22);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">OVERVIEW</div>
+                <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:#45526b;">
+                  <li>Configured an Ubuntu VM (VMware) and the DonkeyCar / Donkey-Gym simulator with a game controller.</li>
+                  <li>Drove ~20 laps per track to build a behavioral-cloning dataset of camera frames and controls.</li>
+                  <li>Trained a linear CNN model, offloading heavy runs to the UCSD GPU cluster over SSH for faster training.</li>
+                  <li>Ran the model autonomously on virtual tracks and tuned data capture to fix weak cornering.</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STACK</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Python</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">DonkeyCar</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">TensorFlow / CNN</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Linux / VM</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">GPU Cluster / SSH</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1LNrkK3s_QufdXpdD3JhJ9kLW-sd1f8uu/view?usp=sharing" target="_blank" rel="noopener" onClick="{{ stop }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#182b49;text-decoration:none;border-bottom:1px solid rgba(24,43,73,.3);padding-bottom:2px;margin-top:18px;">↗ WATCH THE RUN</a>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- P2 -->
+      <div onClick="{{ t2 }}" style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);margin-bottom:16px;cursor:pointer;transition:all .2s;" style-hover="border-color:#E0218A;background:rgba(255,255,255,.92);box-shadow:0 12px 32px -18px rgba(196,0,126,.55);">
+        <div style="display:flex;gap:24px;padding:22px 24px;align-items:center;">
+          <div style="flex:none;width:150px;height:96px;border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#182b49;"><img src="images/amplifier-speaker.png" alt="Breadboard audio amplifier circuit driving a speaker plugged into a laptop" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#788299;margin-bottom:7px;">ANALOG DESIGN · HARDWARE</div>
+            <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:27px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Portable Audio Amplifier</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;color:#45526b;line-height:1.5;max-width:62ch;">Designed and built an op-amp audio amplifier that takes a line-level input and drives a speaker, running off a dual ±9V supply. Breadboarded and soldered the circuit, then verified roughly 10× voltage gain on the oscilloscope and pushed it until the output clipped.</p>
+          </div>
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#788299;align-self:flex-start;"><sc-if value="{{ o2 }}" hint-placeholder-val="{{ false }}">−</sc-if><sc-if value="{{ c2 }}" hint-placeholder-val="{{ true }}">+</sc-if></span>
+        </div>
+        <sc-if value="{{ o2 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 24px 26px;animation:reveal .28s ease;">
+            <div style="border-top:1px dashed rgba(24,43,73,.22);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">OVERVIEW</div>
+                <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:#45526b;">
+                  <li>Built an op-amp gain stage on a ±9V dual supply, driving a speaker from a 3.5mm audio input.</li>
+                  <li>Breadboarded the design, then soldered it onto protoboard for a portable build.</li>
+                  <li>Measured input vs. output on a VirtualBench scope — ~0.6V in to ~6V out — and observed clipping at high drive.</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STACK</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Analog Design</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Op-Amp</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">±9V Supply</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Soldering</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Oscilloscope</span>
+                </div>
+                <a href="https://drive.google.com/file/d/135hufnPGp_QmI2cJUz5oPUedWFg7KpC1/view" target="_blank" rel="noopener" onClick="{{ stop }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#182b49;text-decoration:none;border-bottom:1px solid rgba(24,43,73,.3);padding-bottom:2px;margin-top:18px;">↗ WATCH IT WORK</a>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- P1 -->
+      <div onClick="{{ t1 }}" style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);margin-bottom:16px;cursor:pointer;transition:all .2s;" style-hover="border-color:#E0218A;background:rgba(255,255,255,.92);box-shadow:0 12px 32px -18px rgba(196,0,126,.55);">
+        <div style="display:flex;gap:24px;padding:22px 24px;align-items:center;">
+          <div style="flex:none;width:150px;height:96px;border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#182b49;"><img src="images/line-following-robot.png" alt="Arduino line-following robot with breadboard, potentiometers, and motorized wheels" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#788299;margin-bottom:7px;">ROBOTICS · SENSORS &amp; CONTROLS</div>
+            <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:27px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Line-Following Robot</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;color:#45526b;line-height:1.5;max-width:62ch;">Built an Arduino-driven robot that tracks a black line with photoresistors and a PID control loop, steering by varying each motor's speed. Designed the chassis in CAD, 3D-printed a light shield, and tuned it to race across drag, loop, and sweep circuits.</p>
+          </div>
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#788299;align-self:flex-start;"><sc-if value="{{ o1 }}" hint-placeholder-val="{{ false }}">−</sc-if><sc-if value="{{ c1 }}" hint-placeholder-val="{{ true }}">+</sc-if></span>
+        </div>
+        <sc-if value="{{ o1 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 24px 26px;animation:reveal .28s ease;">
+            <div style="border-top:1px dashed rgba(24,43,73,.22);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">OVERVIEW</div>
+                <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:#45526b;">
+                  <li>Read photoresistors to distinguish the black line (~450–900) from white surface (~260–400).</li>
+                  <li>Implemented a PID loop, tuning P/I/D and speed live via four breadboard potentiometers for each circuit.</li>
+                  <li>Modeled the chassis in Onshape and 3D-printed a light shield and reoriented motor mounts to cut drive instability.</li>
+                  <li>Competed head-to-head on drag-race, loop, and sweep tracks against classmates.</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STACK</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">C / C++</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Sensors</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Actuators</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Control Loop</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Arduino</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">PID Control</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Onshape CAD</span>
+                </div>
+                <a href="https://klek.my.canva.site/" target="_blank" rel="noopener" onClick="{{ stop }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#182b49;text-decoration:none;border-bottom:1px solid rgba(24,43,73,.3);padding-bottom:2px;margin-top:18px;">↗ VIEW PROJECT SITE</a>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- P4 EcoStatus -->
+      <div onClick="{{ t4 }}" style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);margin-bottom:16px;cursor:pointer;transition:all .2s;" style-hover="border-color:#E0218A;background:rgba(255,255,255,.92);box-shadow:0 12px 32px -18px rgba(196,0,126,.55);">
+        <div style="display:flex;gap:24px;padding:22px 24px;align-items:center;">
+          <div style="flex:none;width:150px;height:96px;border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#eef4ee;"><img src="images/ecostatus-dashboard.png" alt="EcoStatus app dashboard showing points, streak, and sustainability actions" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#788299;margin-bottom:7px;">PRODUCT · SOFTWARE</div>
+            <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:27px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">EcoStatus — Sustainability App</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;color:#45526b;line-height:1.5;max-width:62ch;">A gamified sustainability app that turns everyday eco-actions into points, streaks, and challenges — with a leaderboard, rewards, and a social feed to keep a community motivated. Co-created the business plan and led the digital design and build.</p>
+          </div>
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#788299;align-self:flex-start;"><sc-if value="{{ o4 }}" hint-placeholder-val="{{ false }}">−</sc-if><sc-if value="{{ c4 }}" hint-placeholder-val="{{ true }}">+</sc-if></span>
+        </div>
+        <sc-if value="{{ o4 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 24px 26px;animation:reveal .28s ease;">
+            <div style="border-top:1px dashed rgba(24,43,73,.22);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">OVERVIEW</div>
+                <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:#45526b;">
+                  <li>Designed a dashboard tracking points, daily streaks, and weekly eco-action totals.</li>
+                  <li>Built challenges (Green Commuter, Meatless Monday, Recycling Champion) with progress and a leaderboard.</li>
+                  <li>Added rewards and a social feed to drive engagement and community.</li>
+                  <li>Co-authored the business plan and brought the concept to launch.</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STACK</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">App Dev</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">UX / UI</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Product</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;">
+                  <a href="https://sites.google.com/ucsd.edu/ecostatus?usp=sharing" target="_blank" rel="noopener" onClick="{{ stop }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#182b49;text-decoration:none;border-bottom:1px solid rgba(24,43,73,.3);padding-bottom:2px;">↗ PROJECT SITE</a>
+                  <a href="https://docs.google.com/document/d/1VwYEOo9o0oGUawDYtcEEa_w8sc0lkaAGeLoBppfbnPg/edit?usp=sharing" target="_blank" rel="noopener" onClick="{{ stop }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#182b49;text-decoration:none;border-bottom:1px solid rgba(24,43,73,.3);padding-bottom:2px;">↗ PROJECT DOC</a>
+                  <a href="https://docs.google.com/presentation/d/1ZcVsw1FFomU6XVNI-fZJ2291xoCVORNC/edit?usp=sharing&amp;ouid=114928568641537958989&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener" onClick="{{ stop }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#182b49;text-decoration:none;border-bottom:1px solid rgba(24,43,73,.3);padding-bottom:2px;">↗ PITCH DECK</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- P6 Uber Demand -->
+      <div onClick="{{ t6 }}" style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);margin-bottom:16px;cursor:pointer;transition:all .2s;" style-hover="border-color:#E0218A;background:rgba(255,255,255,.92);box-shadow:0 12px 32px -18px rgba(196,0,126,.55);">
+        <div style="display:flex;gap:24px;padding:22px 24px;align-items:center;">
+          <div style="flex:none;width:150px;height:96px;border:1px solid rgba(24,43,73,.16);overflow:hidden;background:#fff;"><img src="images/uber-demand-regression.png" alt="Regression model chart of Uber pickups by weather and day type" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#788299;margin-bottom:7px;">DATA ANALYTICS</div>
+            <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:27px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Uber Ride &amp; Demand Analysis</h3>
+            <p style="margin:7px 0 0;font-size:14.5px;color:#45526b;line-height:1.5;max-width:62ch;">Analyzed ride-hailing demand against weather and day-of-week, building a regression model that surfaced an interaction effect — weekend pickups climb in heavy rain while weekday pickups fall.</p>
+          </div>
+          <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#788299;align-self:flex-start;"><sc-if value="{{ o6 }}" hint-placeholder-val="{{ false }}">−</sc-if><sc-if value="{{ c6 }}" hint-placeholder-val="{{ true }}">+</sc-if></span>
+        </div>
+        <sc-if value="{{ o6 }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:4px 24px 26px;animation:reveal .28s ease;">
+            <div style="border-top:1px dashed rgba(24,43,73,.22);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">OVERVIEW</div>
+                <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:#45526b;">
+                  <li>Modeled hourly pickup demand as a function of weather severity and weekday vs. weekend.</li>
+                  <li>Found a significant interaction: rain raises weekend demand but suppresses weekday demand.</li>
+                  <li>Visualized predicted pickups with confidence intervals to communicate the effect.</li>
+                </ul>
+              </div>
+              <div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:#788299;margin-bottom:10px;">STACK</div>
+                <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Regression</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Data Analysis</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid rgba(24,43,73,.22);padding:4px 9px;">Data Viz</span>
+                </div>
+                <a href="https://drive.google.com/file/d/1TkS7wIj3KaVxg7CiNXPLd5N1TduRaFZj/view?usp=sharing" target="_blank" rel="noopener" onClick="{{ stop }}" style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;color:#182b49;text-decoration:none;border-bottom:1px solid rgba(24,43,73,.3);padding-bottom:2px;margin-top:18px;">↗ VIEW FULL REPORT</a>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" style="padding:{{ sectionPad }} 0;">
+      <div style="display:flex;align-items:baseline;gap:18px;border-bottom:3px solid;border-image:{{ moodGrad }} 1;padding-bottom:14px;margin-bottom:40px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:{{ badgeColor }};font-weight:600;">§02</span>
+        <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Capabilities</h2>
+        <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#788299;">LANG · HW · SYS</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 1px solid #182b49; box-shadow: 0 20px 44px -24px rgba(24,43,73,.65); background-color: #1c3c6e">
+        <div style="padding:26px;border-right:1px solid rgba(255,255,255,.16);">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#FFCD00;margin-bottom:18px;">01 · LANGUAGES</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">C / C++</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Assembly</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Java</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Verilog</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">MATLAB</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Phyton</span>
+          </div>
+        </div>
+        <div style="padding:26px;border-right:1px solid rgba(255,255,255,.16);">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#FFCD00;margin-bottom:18px;">02 · HARDWARE / LAB</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">KiCad</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">PCB Design</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">LTspice</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">PSpice</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Oscilloscopes</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Soldering</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Arduino</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Raspberry Pi</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Onshape</span>
+          </div>
+        </div>
+        <div style="padding:26px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#FFCD00;margin-bottom:18px;">03 · SYSTEMS / ROBOTICS</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">ROS2</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Linux</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Controls</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Machine Learning</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Computer Vision</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;border:1px solid rgba(255,255,255,.26);color:#e3e8f0;padding:6px 11px;">Sensors &amp; Actuators</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" style="padding: {{ sectionPad }} 0; padding-left: 30px; padding-right: 30px">
+      <div style="display:flex;align-items:baseline;gap:18px;border-bottom:3px solid;border-image:{{ moodGrad }} 1;padding-bottom:14px;margin-bottom:40px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:{{ badgeColor }};font-weight:600;">§03</span>
+        <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Experience</h2>
+        <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#788299;">TIMELINE</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+        <div style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);padding:22px 24px;">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;"><span style="width:9px;height:9px;background:#FFCD00;border-radius:50%;flex:none;"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#788299;">SUMMER 2025</span></div>
+          <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:23px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;line-height:1.05;">Transfer Prep Lead Facilitator — Jacobs School of Engineering</h3>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9aa7ba;margin:5px 0 0;">IDEA Engineering Student Center · La Jolla, CA</div>
+          <p style="margin: 10px 0 0; font-size: 14.5px; color: #45526b; line-height: 1.55">Led academic prep and community-building for incoming transfer engineering students, easing their transition to UC San Diego. Connected students to campus resources, industry networks, and professional-development opportunities across the Jacobs School.</p>
+        </div>
+        <div style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);padding:22px 24px;">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;"><span style="width:9px;height:9px;background:transparent;border:1.5px solid #182b49;border-radius:50%;flex:none;"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#788299;">SUMMER 2024</span></div>
+          <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:23px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;line-height:1.05;">Dark Matter Detection Research Intern — UC Riverside</h3>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9aa7ba;margin:5px 0 0;">Department of Physics &amp; Astronomy · Riverside, CA</div>
+          <p style="margin: 10px 0 0; font-size: 14.5px; color: #45526b; line-height: 1.55">Researched dark matter and neutrino detection — data analysis, simulations, and detector design. Built simulation code for a particle detector in the ROOT framework and studied sterile-neutrino sensitivity via the Argon-39 beta-decay spectrum.</p>
+        </div>
+        <div style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);padding:22px 24px;">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;"><span style="width:9px;height:9px;background:transparent;border:1.5px solid #182b49;border-radius:50%;flex:none;"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#788299;">SUMMER 2024</span></div>
+          <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:23px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;line-height:1.05;">Student Researcher — NASA NCAS Mission 1: Discovery</h3>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9aa7ba;margin:5px 0 0;">National Aeronautics and Space Administration</div>
+          <p style="margin: 10px 0 0; font-size: 14.5px; color: #45526b; line-height: 1.55">Conducted independent research on NASA's Artemis program, exploration goals, and technologies; produced technical writing in a virtual research environment.</p>
+        </div>
+        <div style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);padding:22px 24px;">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;"><span style="width:9px;height:9px;background:transparent;border:1.5px solid #182b49;border-radius:50%;flex:none;"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#788299;">SPRING 2023</span></div>
+          <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:23px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;line-height:1.05;">Math, Chemistry &amp; Spanish Tutor — Freelance</h3>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9aa7ba;margin:5px 0 0;">Moreno Valley, CA</div>
+          <p style="margin: 10px 0 0; font-size: 14.5px; color: #45526b; line-height: 1.55">Delivered one-on-one and group tutoring in math, chemistry, and Spanish to strengthen students' academic performance.</p>
+        </div>
+        <div style="border:1px solid rgba(24,43,73,.16);border-left:4px solid {{ cardAccent }};background:rgba(255,255,255,.6);padding:22px 24px;">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;"><span style="width:9px;height:9px;background:transparent;border:1.5px solid #182b49;border-radius:50%;flex:none;"></span><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#788299;">FALL 2022</span></div>
+          <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:23px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;line-height:1.05;">Peer Mentor — Riverside City College</h3>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9aa7ba;margin:5px 0 0;">Career &amp; Technical Education Department · Riverside, CA</div>
+          <p style="margin: 10px 0 0; font-size: 14.5px; color: #45526b; line-height: 1.55">Guided new and continuing students through campus resources and services; led outreach campaigns with staff and faculty to boost engagement and academic success.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" style="padding: {{ sectionPad }} 0; display: block; padding-left: 30px; padding-right: 30px">
+      <div style="display:flex;align-items:baseline;gap:18px;border-bottom:3px solid;border-image:{{ moodGrad }} 1;padding-bottom:14px;margin-bottom:40px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:{{ badgeColor }};font-weight:600;">§04</span>
+        <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Education &amp; Coursework</h2>
+        <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:#788299;">17 COURSES</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.7fr;gap:48px;align-items:start;">
+        <div>
+          <h3 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:28px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">UC San Diego</h3>
+          <p style="margin:8px 0 0;font-size:15px;color:#45526b;line-height:1.5;">B.S. Electrical Engineering<br>Expected Spring 2027 · Transfer</p>
+          <h3 style="margin:22px 0 0;font-family:'Big Shoulders Display',sans-serif;font-size:23px;font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Riverside City College</h3>
+          <p style="margin:8px 0 0;font-size:15px;color:#45526b;line-height:1.5;">A.S. Mathematics · GPA 3.7<br>2021 – 2024</p>
+          <p style="margin:18px 0 0;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#788299;line-height:1.7;">Depth: Machine Learning &amp; Controls. Interest in robotics and autonomous vehicles. Bilingual — English / Spanish.</p>
+        </div>
+        <div style="border-top:1px solid rgba(24,43,73,.16);">
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 5</span><span style="font-size:14px;">Intro to Electrical &amp; Computer Engineering</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 15</span><span style="font-size:14px;">Engineering Computation</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 17</span><span style="font-size:14px;">C++: Objects</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 25</span><span style="font-size:14px;">Introduction to Digital Design</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 30</span><span style="font-size:14px;">Introduction to computer Engieneering</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 35</span><span style="font-size:14px;">Introduction to Analog Design</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 45</span><span style="font-size:14px;">Circuits and Systems</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 65</span><span style="font-size:14px;">Components &amp; Circuits Laboratory</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 100</span><span style="font-size:14px;">Linear Electronic Systems</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 101</span><span style="font-size:14px;">Linear Systems Fundamentals</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 107</span><span style="font-size:14px;">Electromagnetism</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 109</span><span style="font-size:14px;">Engineering Probability &amp; Statistics</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 111</span><span style="font-size:14px;">Advanced Digital Design Project</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 148</span><span style="font-size:14px;">Introduction to Autonomous Vehicles</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 171A</span><span style="font-size:14px;">Linear Control System Theory</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 4px;border-bottom:1px solid rgba(24,43,73,.1);"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">ECE 180</span><span style="font-size:14px;display:flex;align-items:center;gap:10px;"><span style="background: rgba(198, 0, 126, 0.1); border: 1px solid rgba(198, 0, 126, 0.3); border-radius: 20px; padding: 3px 9px; white-space-collapse: collapse;"><span style="background-color: rgb(244, 246, 249);">AI on the Edge</span><span style="color: rgb(198, 0, 126); font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10px; letter-spacing: 0.06em; text-wrap-mode: nowrap;">IN PROGRESS</span></span></span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 4px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#788299;">BENG 186B</span><span style="font-size:14px;">Principles of Bioinstrumentation Design</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="padding:{{ sectionPad }} 0;">
+      <div style="display:flex;align-items:baseline;gap:18px;border-bottom:3px solid;border-image:{{ moodGrad }} 1;padding-bottom:14px;margin-bottom:40px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:{{ badgeColor }};font-weight:600;">§05</span>
+        <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:.01em;text-transform:uppercase;">About</h2>
+      </div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; width: 1055px; height: 149px">
+        
+        <p style="margin: 0; font-size: clamp(22px,2.6vw,30px); line-height: 1.45; font-weight: 500; letter-spacing: -.01em; text-align: center">I'm an EE at UC San Diego — a transfer student from Riverside City College, graduating Spring 2027.</p><p style="margin: 0; font-size: 16px; line-height: 1.7; color: #45526b">My path runs from a 3.7 math degree to dark-matter detector research at UC Riverside and the NASA NCAS program — and now to robotics and controls at UCSD. I like the full loop: sensing, computation, and a controller that moves real hardware. I also lead transfer prep at the Jacobs School in summer 2025. And work bilingually in English and Spanish. I'm looking for roles in robotics, controls, and embedded systems.</p>
+      </div>
+      
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="padding:64px 0 130px;">
+      <div style="display: flex; align-items: baseline; gap: 18px; border-bottom: 3px solid; border-image: linear-gradient(90deg,#E0218A 0%,#7d1c74 50%,#23D5E0 100%) 1; padding-bottom: 14px; margin-bottom: 40px; position: relative">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;color:{{ badgeColor }};font-weight:600;">§06</span>
+        <h2 style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-size:clamp(32px,3.6vw,48px);font-weight:800;letter-spacing:.01em;text-transform:uppercase;">Contact</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start;">
+        
+        <div style="width: 100%">
+          
+          <p style="margin: 0 0 26px; font-size: 18px; line-height: 1.5; max-width: 30ch; text-align: center">Open to internships and new-grad roles in robotics, controls, and embedded systems.</p><a href="resume_kathya.pdf" download="" style="display:inline-flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:15px 24px;background:linear-gradient(100deg,#C6007E,#7d1c74);color:#fff;text-decoration:none;cursor:pointer;font-weight:600;border:none;">Download Résumé&nbsp;&nbsp;↓</a>
+        </div><div style="font-family:'IBM Plex Mono',monospace;">
+          <a href="https://www.linkedin.com/in/kathya-romano-7850b3344/" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;padding:13px 4px;border-top:1px solid rgba(24,43,73,.16);font-size:13px;text-decoration:none;color:inherit;"><span style="color:#788299;">LINKEDIN</span><span>/in/kathya-romano →</span></a>
+          <div style="display:flex;justify-content:space-between;padding:13px 4px;border-top:1px solid rgba(24,43,73,.16);border-bottom:1px solid rgba(24,43,73,.16);font-size:13px;"><span style="color:#788299;">LOCATION</span><span>San Diego, CA</span></div>
+          <div style="font-size:10px;letter-spacing:.06em;color:#9aa7ba;margin-top:14px;">résumé attached above</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="border-top:3px solid;border-image:{{ moodGrad }} 1;padding:30px 0 72px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+      <img src="images/jacobs-logo.png" alt="UC San Diego Jacobs School of Engineering" style="height:30px;width:auto;display:block;opacity:.92;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;color:#788299;">© 2026 KATHYA ROMANO · ELECTRICAL ENGINEERING</span>
+    </footer>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroMood&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;midnight&quot;,&quot;options&quot;:[&quot;sunset&quot;,&quot;midnight&quot;,&quot;ink&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Vibe&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;brief&quot;,&quot;options&quot;:[&quot;airy&quot;,&quot;brief&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Vibe&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;energetic&quot;,&quot;options&quot;:[&quot;calm&quot;,&quot;energetic&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Vibe&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { active:'', open:{} };
+    this.xref = React.createRef();
+    this.yref = React.createRef();
+  }
+  componentDidMount(){
+    const ids = ['projects','skills','experience','education','about','contact'];
+    this.obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) this.setState({active:e.target.id}); });
+    }, { rootMargin:'-45% 0px -50% 0px', threshold:0 });
+    ids.forEach(id=>{ const el=document.getElementById(id); if(el) this.obs.observe(el); });
+
+    const hero = document.getElementById('hero');
+    if(hero){
+      this._mm = (ev)=>{
+        const r = hero.getBoundingClientRect();
+        const x = Math.max(0, Math.round(ev.clientX - r.left));
+        const y = Math.max(0, Math.round(ev.clientY - r.top));
+        if(this.xref.current) this.xref.current.textContent = String(x).padStart(4,'0');
+        if(this.yref.current) this.yref.current.textContent = String(y).padStart(4,'0');
+      };
+      hero.addEventListener('mousemove', this._mm);
+      this._hero = hero;
+    }
+  }
+  componentWillUnmount(){
+    if(this.obs) this.obs.disconnect();
+    if(this._hero && this._mm) this._hero.removeEventListener('mousemove', this._mm);
+  }
+  go(id){
+    const el = document.getElementById(id);
+    if(el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 56, behavior:'smooth' });
+  }
+  toggle(i){ this.setState(s=>({ open:{...s.open, [i]: !s.open[i] } })); }
+  moodPalette(){
+    const mood = this.props.heroMood ?? 'sunset';
+    const palettes = {
+      sunset: { heroBg:'linear-gradient(118deg,#140f38 0%,#3a165f 30%,#7d1c74 56%,#c43071 78%,#e8703a 100%)', grad:'linear-gradient(90deg,#E0218A 0%,#7d1c74 50%,#23D5E0 100%)', card:'#E0218A', badge:'#C6007E', dots:['#E0218A','#23D5E0','#FFCD00'] },
+      midnight: { heroBg:'linear-gradient(118deg,#050b1a 0%,#0a1f3d 30%,#0e3a5f 56%,#146b8c 78%,#23D5E0 100%)', grad:'linear-gradient(90deg,#0e3a5f 0%,#146b8c 50%,#23D5E0 100%)', card:'#146b8c', badge:'#0e6e8c', dots:['#23D5E0','#0e3a5f','#7FE7EE'] },
+      ink: { heroBg:'linear-gradient(118deg,#0a0a0a 0%,#1c1c1c 40%,#333333 70%,#5a5a5a 100%)', grad:'linear-gradient(90deg,#182b49 0%,#45526b 50%,#182b49 100%)', card:'#182b49', badge:'#182b49', dots:['#182b49','#788299','#e8eaef'] },
+    };
+    return palettes[mood] || palettes.sunset;
+  }
+  renderVals(){
+    const items = [
+      {id:'projects',label:'Work'},
+      {id:'skills',label:'Skills'},
+      {id:'experience',label:'Experience'},
+      {id:'education',label:'Education'},
+      {id:'about',label:'About'},
+      {id:'contact',label:'Contact'},
+    ];
+    const nav = items.map(it=>{
+      const active = this.state.active === it.id;
+      return {
+        id: it.id,
+        label: it.label,
+        onClick: ()=>this.go(it.id),
+        style: {
+          fontFamily:"'IBM Plex Mono',monospace",
+          fontSize:'12px',
+          letterSpacing:'.04em',
+          textDecoration:'none',
+          cursor:'pointer',
+          color: active ? '#182b49' : '#788299',
+          fontWeight: active ? 600 : 400,
+          borderBottom: active ? '2px solid #E0218A' : '2px solid transparent',
+          paddingBottom:'2px',
+        }
+      };
+    });
+    const o = this.state.open;
+    return {
+      nav,
+      xref: this.xref,
+      yref: this.yref,
+      goTop: ()=>window.scrollTo({top:0,behavior:'smooth'}),
+      goWork: ()=>this.go('projects'),
+      goContact: ()=>this.go('contact'),
+      stop: (e)=>{ e.stopPropagation(); },
+      moodGrad: this.moodPalette().grad,
+      heroBg: this.moodPalette().heroBg,
+      cardAccent: this.moodPalette().card,
+      badgeColor: this.moodPalette().badge,
+      dot1: this.moodPalette().dots[0], dot2: this.moodPalette().dots[1], dot3: this.moodPalette().dots[2],
+      sectionPad: (this.props.density ?? 'airy') === 'brief' ? '36px' : '64px',
+      heroPad: (this.props.density ?? 'airy') === 'brief' ? '84px 0 48px' : '138px 0 90px',
+      dotAnim: (this.props.motion ?? 'calm') === 'energetic' ? 'drift 5s ease-in-out infinite alternate' : 'none',
+      dotAnim2: (this.props.motion ?? 'calm') === 'energetic' ? 'drift 6.5s ease-in-out infinite alternate-reverse' : 'none',
+      dotAnim3: (this.props.motion ?? 'calm') === 'energetic' ? 'drift 4.2s ease-in-out infinite alternate' : 'none',
+      blinkAnim: (this.props.motion ?? 'calm') === 'energetic' ? 'blink .6s steps(1) infinite' : 'blink 1.4s steps(1) infinite',
+      t0:()=>this.toggle(0), t1:()=>this.toggle(1), t2:()=>this.toggle(2), t3:()=>this.toggle(3), t4:()=>this.toggle(4), t5:()=>this.toggle(5), t6:()=>this.toggle(6), t7:()=>this.toggle(7), t8:()=>this.toggle(8), t9:()=>this.toggle(9), t10:()=>this.toggle(10), t11:()=>this.toggle(11), t12:()=>this.toggle(12), t13:()=>this.toggle(13),
+      o0:!!o[0], o1:!!o[1], o2:!!o[2], o3:!!o[3], o4:!!o[4], o5:!!o[5], o6:!!o[6], o7:!!o[7], o8:!!o[8], o9:!!o[9], o10:!!o[10], o11:!!o[11], o12:!!o[12], o13:!!o[13],
+      c0:!o[0], c1:!o[1], c2:!o[2], c3:!o[3], c4:!o[4], c5:!o[5], c6:!o[6], c7:!o[7], c8:!o[8], c9:!o[9], c10:!o[10], c11:!o[11], c12:!o[12], c13:!o[13],
+    };
+  }
+}
+</script>
+</body>
+</html>
